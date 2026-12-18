@@ -1,0 +1,85 @@
+{
+  "name": "np3o-go2-policy",
+  "comp_version": "8.3.1-de1720ad",
+  "device": "C1200",
+  "meta_fmt_ver": 0.5,
+  "net_fw_commitid": "288cecf4",
+  "model_uid": 1731350056,
+  "has_edp_gemm": "Y",
+  "dsp_op": "Y",
+  "net_batch_size": 1,
+  "in_tensors": {
+    "num": 1,
+    "tensor_0": {
+      "name": "ddr_rf_obs_hist_ts",
+      "tensor_name": "obs_hist",
+      "merged_from_children": false,
+      "children_tensors": [],
+      "children_tensor_ch_nums": [],
+      "dequant_scale_num": 1,
+      "dequant_scale": [
+        0.000244140625
+      ],
+      "ctype": "DEFAULT",
+      "dorder": "DWH",
+      "dim_len": 2,
+      "dtype": "INT16",
+      "Dim": {
+        "size": [
+          225,
+          1,
+          1,
+          1
+        ],
+        "pitch": [
+          240,
+          1,
+          1,
+          1
+        ]
+      }
+    }
+  },
+  "out_tensors": {
+    "num": 1,
+    "tensor_0": {
+      "name": "rf_019_GEMM_004_ts",
+      "tensor_name": "action",
+      "merged_from_children": false,
+      "children_tensors": [],
+      "children_tensor_ch_nums": [],
+      "dequant_scale_num": 1,
+      "dequant_scale": [
+        0.000244140625
+      ],
+      "ctype": "DEFAULT",
+      "dorder": "WHD",
+      "dim_len": 2,
+      "dtype": "INT16",
+      "Dim": {
+        "size": [
+          12,
+          1,
+          1,
+          1
+        ],
+        "pitch": [
+          16,
+          1,
+          1,
+          1
+        ]
+      }
+    }
+  },
+  "activation": {
+    "size": 77824
+  },
+  "weight": {
+    "size": 489984
+  },
+  "task_num": 20,
+  "dag": {
+    "size": 512
+  }
+}

@@ -1,0 +1,64 @@
+# BSTNNX 8.3.1 compile config for model/a1000/np3o-go2-policy-a1000/
+# Run from conversion/:  bstnnx_run --config configs/a1000/np3o-go2-policy-a1000/policy.yaml
+# BSTNNX 8.3.1 main flow for np3o-go2-policy (LocomotionWithNP3O Go2 actor) -> A1000B0.
+# Calibration: percentile_0.9999, size_limit 200, accuracy_level 2 (no tuning). Input obs_hist [1,225] raw env-scaled frames, 2-D vector (no tensor_order).
+DSP_int16_priority: true
+EDP_int16_priority: true
+GEMM_int16_priority: true
+accuracy_level: 2
+auto_dal: false
+calibration_method: percentile_0.9999
+convert_add_to_edp: auto
+convert_clip_to_edp: all
+convert_concat_to_edp: auto
+convert_layernorm_to_dsp: all
+convert_softmax_to_dsp: all
+device_engine: A1000B0
+edp_binary_initializer_int16: true
+enable_cmd_check: false
+enable_dsp_custom: false
+enable_static_dag: true
+inputs:
+- data_reader_method: npy_folder_data_reader
+  input_data_set_path: ./calibration_npy/obs_hist
+  name: obs_hist
+  non_image_input: true
+last_conv_activation_perchannel: true
+license_free: true
+model_name: np3o-go2-policy
+model_path: ./assets/np3o-go2-policy/np3o-go2-policy.onnx
+net_batch_size: 1
+no_convert_channel_gather_to_conv: all
+no_convert_globalavgpool_to_conv: all
+no_convert_matmul_gemm_to_conv: all
+no_convert_prelu_to_conv_module: all
+no_convert_resize_to_conv: all
+no_convert_slice: all
+no_convert_tile_to_conv: all
+optimization_passes_config:
+  remove:
+  - fuse_lonely_arith_with_conv
+quantization_method: weight_perchannel
+result_dir: ./output/np3o-go2-policy-a1000
+save_output_level: 1
+size_limit: 200
+stage:
+- priority: 100
+  stage_name: pre_processing_stage
+- priority: 200
+  stage_name: graph_optimization_stage
+- priority: 250
+  stage_name: model_solidation_stage
+- priority: 300
+  stage_name: quantization_stage
+- priority: 400
+  stage_name: graph_partition_stage
+- priority: 500
+  stage_name: section_binding_stage
+- priority: 600
+  stage_name: code_generation_stage
+- priority: 700
+  stage_name: code_compilation_stage
+- priority: 1500
+  stage_name: userland_stage
+user_auto_test: false
