@@ -2,9 +2,9 @@
 
 # LocomotionWithNP3O（Go2 运控策略）
 
-适用平台为 NX-3（Kalos 开发板，A1000 芯片）和 NX-5（Aura 开发板，C1200 芯片）。
+适用平台为 **NX-3000-D008-M** 和 **NX-5000-D016-M**。
 
-四足机器人 Unitree Go2 强化学习运动控制策略 NP3O，输入 225 维历史观测向量，输出 12 维关节动作目标。模型由 BSTNNX 8.3.1 为黑芝麻 NX-3（A1000）与 NX-5（C1200）编译；本仓库提供编译后的模型包、Python 与 C++ 示例、转换配置和测试报告。
+四足机器人 Unitree Go2 强化学习运动控制策略 NP3O，输入 225 维历史观测向量，输出 12 维关节动作目标。模型由 BSTNNX 8.3.1 为这两个平台编译。本仓库提供编译后的模型包、Python 与 C++ 示例、转换配置和测试报告。
 
 ## 概述
 
@@ -23,7 +23,7 @@
 
 ## 支持的模型
 
-| 模型 | 任务 | 输入 | 段数 | NX-3（A1000）折算次/秒 | NX-5（C1200）折算次/秒 |
+| 模型 | 任务 | 输入 | 段数 | NX-3000-D008-M (次/秒) | NX-5000-D016-M (次/秒) |
 |-|-|-|-:|-:|-:|
 | `np3o-go2-policy` | 具身/运控策略 | 1x225x1x1 | 1 | [2055.67](benchmarks/a1000/np3o-go2-policy-a1000/policy.md) | [2425.65](benchmarks/c1200/np3o-go2-policy-c1200/policy.md) |
 
@@ -31,7 +31,7 @@
 
 ## 精度
 
-| 模型 | 评测集 | 指标 | FP32（ONNX Runtime） | NX-3（A1000）INT8 | NX-5（C1200）INT8 |
+| 模型 | 评测集 | 指标 | FP32（ONNX Runtime） | NX-3000-D008-M (INT8) | NX-5000-D016-M (INT8) |
 |-|-|-|-:|-:|-:|
 | `np3o-go2-policy` | 1000 held-out windows | Action cosine (mean / min) | 1.0000 / 1.0000 | - | 0.9999 / 0.9992 |
 
@@ -39,10 +39,10 @@
 
 ## 模型包
 
-| 芯片 | 模型 | 包目录（按执行顺序） | 大小 | 编译配置 | 测试报告 |
+| 平台 | 模型 | 包目录（按执行顺序） | 大小 | 编译配置 | 测试报告 |
 |-|-|-|-:|-|-|
-| A1000 | `np3o-go2-policy` | `np3o-go2-policy-a1000` | 0.5 MiB | [1](conversion/configs/a1000/np3o-go2-policy-a1000/policy.yaml) | [1](benchmarks/a1000/np3o-go2-policy-a1000/policy.md) |
-| C1200 | `np3o-go2-policy` | `np3o-go2-policy-c1200` | 0.5 MiB | [1](conversion/configs/c1200/np3o-go2-policy-c1200/policy.yaml) | [1](benchmarks/c1200/np3o-go2-policy-c1200/policy.md) |
+| NX-3000-D008-M | `np3o-go2-policy` | `np3o-go2-policy-a1000` | 0.5 MiB | [1](conversion/configs/a1000/np3o-go2-policy-a1000/policy.yaml) | [1](benchmarks/a1000/np3o-go2-policy-a1000/policy.md) |
+| NX-5000-D016-M | `np3o-go2-policy` | `np3o-go2-policy-c1200` | 0.5 MiB | [1](conversion/configs/c1200/np3o-go2-policy-c1200/policy.yaml) | [1](benchmarks/c1200/np3o-go2-policy-c1200/policy.md) |
 
 模型包在本仓库 `model/<芯片>/<包目录>/` 下，克隆后可直接在板端使用。执行 `sh tools/verify.sh --chip <芯片> <模型>` 按 `manifest.yaml` 校验每个文件的 SHA256。
 
@@ -73,10 +73,10 @@ read -r -p "PyBSNN wheel path: " PYBSNN_WHEEL
 sh tools/install_pybsnn.sh "$PYBSNN_WHEEL"
 ```
 
-在目标板从仓库根目录执行。C++ 示例需要 CMake、C++17 编译器及 OpenCV、libbsnnrt 和 libbsrpc 开发文件。构建目录与启动脚本使用相同的芯片后缀。Kalos 上设 `CHIP=a1000`，Aura 上设 `CHIP=c1200`。
+在目标板从仓库根目录执行。C++ 示例需要 CMake、C++17 编译器及 OpenCV、libbsnnrt 和 libbsrpc 开发文件。构建目录与启动脚本使用相同的芯片后缀。NX-3000-D008-M 上设 `CHIP=a1000`，NX-5000-D016-M 上设 `CHIP=c1200`。
 
 ```bash
-# 板端，在仓库根目录执行（在 A1000 平台上使用 --chip a1000）
+# 板端，在仓库根目录执行（在 NX-3000-D008-M 平台上使用 --chip a1000）
 CHIP=c1200
 python3 tools/zoo.py list
 sh tools/verify.sh --chip "$CHIP" np3o-go2-policy

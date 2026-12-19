@@ -19,7 +19,7 @@ bstnnx_run --config configs/c1200/np3o-go2-policy-c1200/policy.yaml
 
 ## Compile configs
 
-| Chip | Package | Config | Float model (`model_path`) | Included | Calibration input |
+| Platform | Package | Config | Float model (`model_path`) | Included | Calibration input |
 |-|-|-|-|-|-|
-| A1000 | `np3o-go2-policy-a1000` | [configs/a1000/np3o-go2-policy-a1000/policy.yaml](configs/a1000/np3o-go2-policy-a1000/policy.yaml) | `./assets/np3o-go2-policy/np3o-go2-policy.onnx` | Yes | `./calibration_npy/obs_hist` |
-| C1200 | `np3o-go2-policy-c1200` | [configs/c1200/np3o-go2-policy-c1200/policy.yaml](configs/c1200/np3o-go2-policy-c1200/policy.yaml) | `./assets/np3o-go2-policy/np3o-go2-policy.onnx` | Yes | `./calibration_npy/obs_hist` |
+| NX-3000-D008-M | `np3o-go2-policy-a1000` | [configs/a1000/np3o-go2-policy-a1000/policy.yaml](configs/a1000/np3o-go2-policy-a1000/policy.yaml) | `./assets/np3o-go2-policy/np3o-go2-policy.onnx` | Yes | `./calibration_npy/obs_hist` |
+| NX-5000-D016-M | `np3o-go2-policy-c1200` | [configs/c1200/np3o-go2-policy-c1200/policy.yaml](configs/c1200/np3o-go2-policy-c1200/policy.yaml) | `./assets/np3o-go2-policy/np3o-go2-policy.onnx` | Yes | `./calibration_npy/obs_hist` |

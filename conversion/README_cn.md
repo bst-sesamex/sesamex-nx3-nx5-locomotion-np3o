@@ -19,7 +19,7 @@ bstnnx_run --config configs/c1200/np3o-go2-policy-c1200/policy.yaml
 
 ## 编译配置
 
-| 芯片 | 包目录 | 配置 | 浮点模型（`model_path`） | 随附 | 校准输入 |
+| 平台 | 包目录 | 配置 | 浮点模型（`model_path`） | 随附 | 校准输入 |
 |-|-|-|-|-|-|
-| A1000 | `np3o-go2-policy-a1000` | [configs/a1000/np3o-go2-policy-a1000/policy.yaml](configs/a1000/np3o-go2-policy-a1000/policy.yaml) | `./assets/np3o-go2-policy/np3o-go2-policy.onnx` | 是 | `./calibration_npy/obs_hist` |
-| C1200 | `np3o-go2-policy-c1200` | [configs/c1200/np3o-go2-policy-c1200/policy.yaml](configs/c1200/np3o-go2-policy-c1200/policy.yaml) | `./assets/np3o-go2-policy/np3o-go2-policy.onnx` | 是 | `./calibration_npy/obs_hist` |
+| NX-3000-D008-M | `np3o-go2-policy-a1000` | [configs/a1000/np3o-go2-policy-a1000/policy.yaml](configs/a1000/np3o-go2-policy-a1000/policy.yaml) | `./assets/np3o-go2-policy/np3o-go2-policy.onnx` | 是 | `./calibration_npy/obs_hist` |
+| NX-5000-D016-M | `np3o-go2-policy-c1200` | [configs/c1200/np3o-go2-policy-c1200/policy.yaml](configs/c1200/np3o-go2-policy-c1200/policy.yaml) | `./assets/np3o-go2-policy/np3o-go2-policy.onnx` | 是 | `./calibration_npy/obs_hist` |

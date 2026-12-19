@@ -2,9 +2,9 @@ English | [简体中文](./README_cn.md)
 
 # LocomotionWithNP3O (Go2)
 
-Target platforms are NX-3 (Kalos board, A1000 chip) and NX-5 (Aura board, C1200 chip).
+Supported platforms: **NX-3000-D008-M** and **NX-5000-D016-M**.
 
-Quadruped locomotion RL policy NP3O for Unitree Go2, mapping a 225-dim stacked observation history to 12 joint action targets. Models are compiled with BSTNNX 8.3.1 for Black Sesame NX-3 (A1000) and NX-5 (C1200); this repository provides the compiled packages, Python and C++ samples, conversion configs and test reports.
+Quadruped locomotion RL policy NP3O for Unitree Go2, mapping a 225-dim stacked observation history to 12 joint action targets. Models are compiled with BSTNNX 8.3.1 for both platforms. This repository provides the compiled packages, Python and C++ samples, conversion configs and test reports.
 
 ## Overview
 
@@ -23,7 +23,7 @@ Training code is not part of this repository.
 
 ## Supported models
 
-| Model | Task | Input | Parts | NX-3 (A1000) equivalent calls/s | NX-5 (C1200) equivalent calls/s |
+| Model | Task | Input | Parts | NX-3000-D008-M (calls/s) | NX-5000-D016-M (calls/s) |
 |-|-|-|-:|-:|-:|
 | `np3o-go2-policy` | Robotic policy | 1x225x1x1 | 1 | [2055.67](benchmarks/a1000/np3o-go2-policy-a1000/policy.md) | [2425.65](benchmarks/c1200/np3o-go2-policy-c1200/policy.md) |
 
@@ -31,7 +31,7 @@ A call maps 225 observations to 12 joint targets. The rate applies to this unit 
 
 ## Accuracy
 
-| Model | Dataset | Metric | FP32 (ONNX Runtime) | NX-3 (A1000) INT8 | NX-5 (C1200) INT8 |
+| Model | Dataset | Metric | FP32 (ONNX Runtime) | NX-3000-D008-M (INT8) | NX-5000-D016-M (INT8) |
 |-|-|-|-:|-:|-:|
 | `np3o-go2-policy` | 1000 held-out windows | Action cosine (mean / min) | 1.0000 / 1.0000 | - | 0.9999 / 0.9992 |
 
@@ -39,10 +39,10 @@ For the evaluation method, see [evaluator/README.md](./evaluator/README.md).
 
 ## Model packages
 
-| Chip | Model | Package directories (execution order) | Size | Config | Report |
+| Platform | Model | Package directories (execution order) | Size | Config | Report |
 |-|-|-|-:|-|-|
-| A1000 | `np3o-go2-policy` | `np3o-go2-policy-a1000` | 0.5 MiB | [1](conversion/configs/a1000/np3o-go2-policy-a1000/policy.yaml) | [1](benchmarks/a1000/np3o-go2-policy-a1000/policy.md) |
-| C1200 | `np3o-go2-policy` | `np3o-go2-policy-c1200` | 0.5 MiB | [1](conversion/configs/c1200/np3o-go2-policy-c1200/policy.yaml) | [1](benchmarks/c1200/np3o-go2-policy-c1200/policy.md) |
+| NX-3000-D008-M | `np3o-go2-policy` | `np3o-go2-policy-a1000` | 0.5 MiB | [1](conversion/configs/a1000/np3o-go2-policy-a1000/policy.yaml) | [1](benchmarks/a1000/np3o-go2-policy-a1000/policy.md) |
+| NX-5000-D016-M | `np3o-go2-policy` | `np3o-go2-policy-c1200` | 0.5 MiB | [1](conversion/configs/c1200/np3o-go2-policy-c1200/policy.yaml) | [1](benchmarks/c1200/np3o-go2-policy-c1200/policy.md) |
 
 The model packages are stored in this repository under `model/<chip>/<package>/` and can be used on the board right after cloning. Run `sh tools/verify.sh --chip <chip> <model>` to check every file against the SHA256 in `manifest.yaml`.
 
@@ -73,10 +73,10 @@ read -r -p "PyBSNN wheel path: " PYBSNN_WHEEL
 sh tools/install_pybsnn.sh "$PYBSNN_WHEEL"
 ```
 
-Start at the repository root on the board. The C++ demo requires CMake, a C++17 compiler and development files for OpenCV, libbsnnrt and libbsrpc. The build directory uses the chip suffix expected by the launcher. Use `CHIP=a1000` on Kalos or `CHIP=c1200` on Aura.
+Start at the repository root on the board. The C++ demo requires CMake, a C++17 compiler and development files for OpenCV, libbsnnrt and libbsrpc. The build directory uses the chip suffix expected by the launcher. Use `CHIP=a1000` on NX-3000-D008-M or `CHIP=c1200` on NX-5000-D016-M.
 
 ```bash
-# On the board, from the repository root (use --chip a1000 on NX-3 where supported)
+# On the board, from the repository root (use --chip a1000 on NX-3000-D008-M where supported)
 CHIP=c1200
 python3 tools/zoo.py list
 sh tools/verify.sh --chip "$CHIP" np3o-go2-policy
